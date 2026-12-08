@@ -1,0 +1,38 @@
+# Environment variables & secrets (CRITICAL)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / Vue 3 / Vite build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Local Databases & Vector Stores
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+backend/data/
+
+# Uploaded & Generated Media (keep directory structure, ignore files)
+backend/uploads/*
+backend/private_uploads/*
+!backend/uploads/.gitkeep
+!backend/private_uploads/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/95 backdrop-blur-sm border border-slate-200/80 shadow-sm;
+  }
+}
