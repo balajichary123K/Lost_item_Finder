@@ -36,3 +36,5 @@ backend/private_uploads/*
 .idea/
 .DS_Store
 Thumbs.db
+# Local Netlify folder
+.netlify

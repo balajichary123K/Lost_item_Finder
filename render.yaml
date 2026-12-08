@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: campusfind-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements-render.txt
+    startCommand: python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: ENABLE_OPENCLIP
+        value: "false"
+      - key: GEMINI_MODEL
+        value: "gemini-2.5-flash"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: "https://campusfind-ai-portal.netlify.app,http://localhost:5173"
+      - key: RECEPTION_STAFF_PIN
+        value: "2468"
+      - key: RECEPTION_TOKEN_SECRET
+        generateValue: true

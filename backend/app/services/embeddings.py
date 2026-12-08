@@ -69,7 +69,8 @@ class MultimodalEmbedder:
 
             self._device = "cuda" if torch.cuda.is_available() else "cpu"
             # Avoid multi-minute DNS/huggingface_hub retry hangs when running offline
-            hf_cache = os.path.expanduser("~/.cache/huggingface/hub")
+            hf_base = os.getenv("HF_HOME") or os.path.expanduser("~/.cache/huggingface")
+            hf_cache = os.path.join(hf_base, "hub")
             has_cached_clip = os.path.isdir(hf_cache) and any(
                 "open_clip" in name.lower() or "clip" in name.lower()
                 for name in os.listdir(hf_cache)
